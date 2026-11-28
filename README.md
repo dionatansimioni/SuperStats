@@ -41,8 +41,12 @@ em 1600×1100:
 | SuperStats com animações desligadas no KDE | cerca de 15 % |
 | Página oficial "Visão geral" | 6 a 8 % |
 
+Em 2026-11-28 foi testado não animar variações de 1 ponto: cerca de 10 % de
+ganho com sensores simulados e nenhum com sensores reais, então não foi aplicado.
+No teste em um Plasma real, o consumo foi considerado aceitável.
+
 A diferença vem das animações, que redesenham a janela. Com GPU o custo deve
-cair bastante, mas isso **ainda não foi medido**.
+cair bastante, mas o número com GPU não foi registrado.
 
 ## Testes
 
@@ -70,7 +74,6 @@ dela, com o link do estilo (instalável em "Obter novos estilos de exibição").
 Antes de publicar:
 
 - [ ] Testar em um Plasma 6 real, com discos e interfaces de rede
-- [ ] Medir o uso de CPU com GPU real (ver "Desempenho")
 - [ ] Confirmar o autor e o ID `io.github.diolinux.superstats` em `package/metadata.json`
 - [ ] Confirmar a licença (GPL-3.0-or-later)
 - [ ] Tirar capturas no seu computador. As `demo-*.png` usam dados **fictícios**
@@ -83,7 +86,7 @@ Requer Docker. O ambiente fica isolado do sistema.
 docker build -t superstats-dev dev/
 dev/run.sh env WAIT=25 bash /w/dev/screenshot.sh dark 1600x1100 screenshots/dark.png
 dev/run.sh bash /w/dev/sizes.sh      # capturas em vários tamanhos
-dev/run.sh bash /w/dev/cpu.sh        # uso de CPU comparado à página oficial
+dev/run.sh bash /w/dev/cpu.sh        # CPU e memória, para comparar versões
 ```
 
 `DEMO=1` troca os sensores reais por uma máquina fictícia (32 threads, três

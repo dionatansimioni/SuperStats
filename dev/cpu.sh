@@ -1,12 +1,14 @@
-# Dentro do contêiner: uso de CPU em regime (10 s, depois da carga inicial). Renderização por software.
-export XDG_RUNTIME_DIR=/tmp/rt DISPLAY=:9 LANG=pt_BR.UTF-8 LIBGL_ALWAYS_SOFTWARE=1 QSG_RENDER_LOOP=basic QT_QPA_PLATFORMTHEME=kde
-mkdir -p -m700 $XDG_RUNTIME_DIR; Xvfb :9 -screen 0 1600x1100x24 +extension GLX >/dev/null 2>&1 & sleep 2
-eval $(dbus-launch --sh-syntax)
-kpackagetool6 --type KSysguard/SensorFace --install /w/package >/dev/null 2>&1
-mkdir -p ~/.local/share/plasma-systemmonitor; cp /w/page/SuperStats.page ~/.local/share/plasma-systemmonitor/
-ksystemstats >/dev/null 2>&1 & sleep 3
-for p in SuperStats "Visão geral"; do
-  plasma-systemmonitor --page-name "$p" >/dev/null 2>&1 & P=$!
-  sleep 45; a=$(awk '{print $14+$15}' /proc/$P/stat); sleep 10; b=$(awk '{print $14+$15}' /proc/$P/stat)
-  echo "$p: $(( (b-a)*10/$(getconf CLK_TCK) ))% de um núcleo"; kill $P; sleep 4
+# Dentro do contêiner: CPU e memória em regime, com sensores simulados (ou REAL=1).
+# Renderização por software: serve para comparar versões, não para prever o custo com GPU.
+. /w/tests/session.sh 1600x1100
+if [ "$REAL" = 1 ]; then ksystemstats >/dev/null 2>&1 &
+else python3 /w/dev/fake_sensors.py >/dev/null 2>&1 &
+fi
+sleep 3
+plasma-systemmonitor --page-name SuperStats >/dev/null 2>&1 & P=$!
+sleep 45
+ticks() { awk '{print $14+$15}' /proc/$P/stat; }
+for round in 1 2 3; do
+  a=$(ticks); sleep 20; b=$(ticks)
+  echo "medida $round: $(( (b-a)*100/(20*$(getconf CLK_TCK)) ))% de um núcleo, $(( $(awk '/VmRSS/{print $2}' /proc/$P/status)/1024 )) MiB"
 done
