@@ -41,6 +41,16 @@ em 1600×1100:
 A diferença vem das animações, que redesenham a janela. Com GPU o custo deve
 cair bastante, mas isso **ainda não foi medido**.
 
+## Testes
+
+```sh
+git config core.hooksPath dev/hooks   # verificação de segredos antes de cada commit
+tests/run.sh --quick                  # estáticos, componentes QML e instalação
+tests/run.sh                          # inclui carregamento da página e memória (~8 min)
+```
+
+Requer Docker e [gitleaks](https://github.com/gitleaks/gitleaks).
+
 ## Publicar na loja (store.kde.org / Pling)
 
 Rode `./build-store.sh`. São dois envios, nesta ordem:
