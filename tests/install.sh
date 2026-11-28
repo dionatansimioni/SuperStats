@@ -15,5 +15,6 @@ kpackagetool6 --type KSysguard/SensorFace --install dist/superstats-face-*.tar.g
 test -f $face/contents/ui/FullRepresentation.qml
 test -f $face/contents/ui/lang/es.js
 ./uninstall.sh
-tar -xzf dist/superstats-teste.tar.gz -C /tmp/s; cd /tmp/s/SuperStats; ./install.sh; cmp page/SuperStats.page $page
+(cd dist && sha256sum -c SHA256SUMS)
+tar -xzf dist/superstats-[0-9]*.tar.gz -C /tmp/s; cd /tmp/s/SuperStats; ./install.sh; cmp page/SuperStats.page $page
 '

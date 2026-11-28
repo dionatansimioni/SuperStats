@@ -22,14 +22,43 @@ espanhol ou inglês, conforme o idioma do sistema.
 
 ## Instalar
 
-Requer o Plasma 6, com o Monitor do Sistema e o módulo QtQuick Shapes.
+Requer o Plasma 6, com o Monitor do Sistema e o módulo QtQuick Shapes. São três
+formas de instalar; escolha uma.
+
+### Pela loja do KDE (Pling)
+
+São dois itens, e os dois são necessários:
+
+1. [Estilo de exibição SuperStats](https://www.opendesktop.org/p/2382993/): os
+   ponteiros e gráficos. No Monitor do Sistema, edite uma página, abra a
+   configuração de um gráfico, escolha **Obter novos estilos de exibição** e
+   procure por "SuperStats".
+2. [Página SuperStats](https://www.opendesktop.org/p/2382996/): a montagem pronta.
+   Use a opção de obter novas páginas. Se ela não aparecer na busca, baixe o
+   arquivo pelo site e copie para `~/.local/share/plasma-systemmonitor/`.
+
+### Pela release do GitHub
+
+Na [última release](https://github.com/dionatansimioni/SuperStats/releases/latest),
+baixe o `superstats-X.Y.Z.tar.gz` (sem "face" no nome) e rode, sem sudo:
 
 ```sh
-./install.sh      # sem sudo
-./uninstall.sh    # para remover
+tar -xzf superstats-*.tar.gz
+cd SuperStats
+./install.sh
 ```
 
-Depois, feche e abra o Monitor do Sistema e escolha a página **SuperStats**.
+### Pelo código-fonte
+
+```sh
+git clone https://github.com/dionatansimioni/SuperStats.git
+cd SuperStats
+./install.sh      # sem sudo
+```
+
+Depois de instalar, feche e abra o Monitor do Sistema e escolha a página
+**SuperStats**. Para remover uma instalação feita com o `install.sh`, rode
+`./uninstall.sh`.
 
 ## Sobre a carga por pente de memória
 
