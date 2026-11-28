@@ -1,0 +1,15 @@
+# Artefatos gerados
+dist/
+dev/.trace/
+screenshots/local/
+__pycache__/
+*.pyc
+*.bak
+*.log
+
+# Dados que podem identificar a máquina ou o usuário
+.env
+.env.*
+*.pem
+*.key
+.claude/

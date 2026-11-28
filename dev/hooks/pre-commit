@@ -1,0 +1,4 @@
+#!/bin/sh
+# Bloqueia commits com segredos. Ative com: git config core.hooksPath dev/hooks
+command -v gitleaks >/dev/null || { echo "gitleaks não encontrado; commit bloqueado." >&2; exit 1; }
+exec gitleaks git --pre-commit --staged --no-banner --redact .
