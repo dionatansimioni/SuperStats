@@ -23,8 +23,8 @@ ColumnLayout {
 
     Title {
         Layout.fillWidth: true
-        text: tr.s("Armazenamento", "Storage")
-        info: tr.s("Leitura ", "Read ") + allRead.text + "  ·  " + tr.s("Escrita ", "Write ") + allWrite.text
+        text: tr.s("Storage")
+        info: tr.s("Read %1  ·  Write %2", allRead.text, allWrite.text)
     }
 
     // Com muitos volumes, a lista rola.
@@ -69,7 +69,7 @@ ColumnLayout {
                             Layout.fillWidth: true
                             Kirigami.Icon { source: "drive-harddisk"; implicitWidth: Kirigami.Units.iconSizes.small; implicitHeight: implicitWidth }
                             Label { Layout.fillWidth: true; font.bold: true
-                                    text: card.base === "disk/all/" ? tr.s("Todos os discos", "All disks")
+                                    text: card.base === "disk/all/" ? tr.s("All disks")
                                         : name.ok ? name.value : card.base.split("/")[1] }
                             Label { text: percent.ok ? Math.round(percent.num) + "%" : "—"; font.bold: true
                                     font.pixelSize: Kirigami.Units.gridUnit * 1.2
@@ -79,9 +79,9 @@ ColumnLayout {
                         RowLayout {
                             Layout.fillWidth: true
                             Label { Layout.fillWidth: true; opacity: 0.75
-                                    text: used.text + tr.s(" usados · ", " used · ") + free.text + tr.s(" livres de ", " free of ") + total.text }
-                            Label { text: tr.s("L ", "R ") + read.text; color: colors.blue }
-                            Label { text: tr.s("E ", "W ") + write.text; color: colors.amber }
+                                    text: tr.s("%1 used · %2 free of %3", used.text, free.text, total.text) }
+                            Label { text: tr.s("R %1", read.text); color: colors.blue }
+                            Label { text: tr.s("W %1", write.text); color: colors.amber }
                         }
                     }
                 }

@@ -1,13 +1,18 @@
 {
     "KPackageStructure": "KSysguard/SensorFace",
     "KPlugin": {
-        "Authors": [ { "Name": "Diolinux" } ],
+        "Authors": [
+            {
+                "Name": "Diolinux"
+            }
+        ],
         "Description": "Analog gauges and rich views for CPU, memory, GPU, network and storage",
         "Description[pt_BR]": "Ponteiros analógicos e visões ricas de CPU, memória, GPU, rede e armazenamento",
         "Icon": "speedometer",
         "Id": "io.github.diolinux.superstats",
         "License": "GPL-3.0-or-later",
         "Name": "SuperStats",
-        "Version": "0.1.0"
+        "Version": "0.1.0",
+        "Description[es]": "Indicadores analógicos y vistas detalladas de CPU, memoria, GPU, red y almacenamiento"
     }
 }

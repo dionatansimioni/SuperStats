@@ -28,13 +28,13 @@ ColumnLayout {
     // A parte realmente sem uso é o que sobra das outras três.
     readonly property real unused: Math.max(0, total.num - app.num - cache.num - buffer.num)
     readonly property var parts: [
-        { name: tr.s("Aplicativos", "Applications"), bytes: app.num, color: colors.green },
-        { name: "Cache", bytes: cache.num, color: colors.blue },
-        { name: "Buffers", bytes: buffer.num, color: colors.purple },
-        { name: tr.s("Sem uso", "Unused"), bytes: unused, color: Qt.alpha(Kirigami.Theme.textColor, 0.3) }
+        { name: tr.s("Applications"), bytes: app.num, color: colors.green },
+        { name: tr.s("Cache"), bytes: cache.num, color: colors.blue },
+        { name: tr.s("Buffers"), bytes: buffer.num, color: colors.purple },
+        { name: tr.s("Unused"), bytes: unused, color: Qt.alpha(Kirigami.Theme.textColor, 0.3) }
     ]
 
-    Title { Layout.fillWidth: true; text: tr.s("Memória", "Memory"); info: total.text }
+    Title { Layout.fillWidth: true; text: tr.s("Memory"); info: total.text }
 
     Rectangle {
         Layout.fillWidth: true
@@ -77,10 +77,10 @@ ColumnLayout {
     }
 
     Label { Layout.fillWidth: true; opacity: 0.7
-            text: tr.s("Disponível para novos programas: ", "Available to new programs: ") + available.text }
+            text: tr.s("Available to new programs: %1", available.text) }
 
     Title { Layout.fillWidth: true; Layout.topMargin: Kirigami.Units.smallSpacing; text: "Swap"
-            info: swapTotal.num > 0 ? swap.text + " / " + swapTotal.text : tr.s("desativado", "disabled") }
+            info: swapTotal.num > 0 ? swap.text + " / " + swapTotal.text : tr.s("disabled") }
     Bar { Layout.fillWidth: true; fraction: swapTotal.num > 0 ? swap.num / swapTotal.num : 0
           fill: colors.load(fraction * 100, colors.amber) }
 
@@ -95,7 +95,7 @@ ColumnLayout {
                 required property string modelData
                 required property int index
                 Metric { id: heat; sensorId: module.modelData; updateRateLimit: view.rate }
-                text: tr.s("Pente ", "Module ") + (index + 1) + ": " + heat.text
+                text: tr.s("Module %1: %2", index + 1, heat.text)
             }
         }
     }

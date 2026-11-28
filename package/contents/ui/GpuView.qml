@@ -14,7 +14,7 @@ ColumnLayout {
 
     Tr { id: tr }
     Colors { id: colors }
-    Label { visible: view.gpus.length === 0; text: tr.s("Nenhuma GPU detectada", "No GPU detected"); opacity: 0.7 }
+    Label { visible: view.gpus.length === 0; text: tr.s("No GPU detected"); opacity: 0.7 }
 
     Repeater {
         model: view.gpus
@@ -56,10 +56,10 @@ ColumnLayout {
                 uniformCellWidths: true
                 Repeater {
                     model: [
-                        { label: tr.s("Temperatura", "Temperature"), metric: temp },
-                        { label: tr.s("Potência", "Power"), metric: power },
-                        { label: tr.s("Clock GPU", "Core clock"), metric: core },
-                        { label: tr.s("Clock VRAM", "Memory clock"), metric: mem }
+                        { label: tr.s("Temperature"), metric: temp },
+                        { label: tr.s("Power"), metric: power },
+                        { label: tr.s("Core clock"), metric: core },
+                        { label: tr.s("Memory clock"), metric: mem }
                     ]
                     Column {
                         id: stat

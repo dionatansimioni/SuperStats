@@ -20,7 +20,7 @@ ColumnLayout {
 
     Tr { id: tr }
     Colors { id: colors }
-    Title { Layout.fillWidth: true; text: tr.s("Rede", "Network"); info: tr.s("últimos 60 s", "last 60 s") }
+    Title { Layout.fillWidth: true; text: tr.s("Network"); info: tr.s("last 60 s") }
 
     // Com muitas interfaces, a lista rola.
     QQC2.ScrollView {
@@ -68,7 +68,7 @@ ColumnLayout {
                         RowLayout {
                             Layout.fillWidth: true
                             Label { Layout.fillWidth: true; font.bold: true
-                                    text: card.aggregate ? tr.s("Todas as interfaces", "All interfaces")
+                                    text: card.aggregate ? tr.s("All interfaces")
                                         : name.ok && String(name.value).length > 0 ? name.value : card.base.split("/")[1] }
                             Label { text: ip.ok ? ip.value : ""; opacity: 0.7 }
                         }
@@ -87,7 +87,7 @@ ColumnLayout {
                         Label {
                             Layout.fillWidth: true
                             opacity: 0.7
-                            text: tr.s("Escala: ", "Scale: ") + (down.ok ? Formatter.Formatter.formatValueWithPrecision(card.ceiling, down.unit, 1) : "—")
+                            text: tr.s("Scale: %1", down.ok ? Formatter.Formatter.formatValueWithPrecision(card.ceiling, down.unit, 1) : "—")
                         }
                     }
                 }

@@ -28,6 +28,6 @@ Gauge {
     value: main.num
     ok: main.ok
     // Temperatura 0 significa que não há sensor (comum em máquinas virtuais).
-    detail: kind === "ram" ? (a.ok && b.ok ? a.text + tr.s(" de ", " of ") + b.text : "")
+    detail: kind === "ram" ? (a.ok && b.ok ? tr.s("%1 of %2", a.text, b.text) : "")
                            : join([a.num > 0 ? a.text : "", b.num > 0 ? b.text : ""])
 }

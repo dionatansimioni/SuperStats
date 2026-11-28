@@ -55,5 +55,31 @@ class Package(unittest.TestCase):
         self.assertEqual(errors, [])
 
 
+class Translations(unittest.TestCase):
+    def used(self):
+        return {text for path in UI.glob("*.qml")
+                for text in re.findall(r'tr\.s\("((?:[^"\\]|\\.)*)"', path.read_text())}
+
+    def test_catalogs_are_complete(self):
+        used = self.used()
+        catalogs = sorted((UI / "lang").glob("*.js"))
+        self.assertEqual([p.stem for p in catalogs], ["es", "pt"])
+        for path in catalogs:
+            body = path.read_text().split("var strings = ", 1)[1]
+            strings = json.loads(body)
+            self.assertEqual(used - set(strings), set(), f"{path.name}: faltam textos")
+            self.assertEqual(set(strings) - used, set(), f"{path.name}: textos sem uso")
+            for key, value in strings.items():
+                self.assertEqual(sorted(re.findall(r"%\d", key)), sorted(re.findall(r"%\d", value)), key)
+
+    def test_no_text_outside_the_catalog(self):
+        # Rótulos literais com palavras precisam passar pelo catálogo. Nomes técnicos são exceção.
+        allowed = {"CPU", "RAM", "GPU", "VRAM", "Swap", "SuperStats"}
+        for path in UI.glob("*.qml"):
+            for text in re.findall(r'\b(?:text|info|title|name|label): "([^"]*)"', path.read_text()):
+                if re.search(r"[A-Za-z]{3}", text) and text not in allowed:
+                    self.fail(f"{path.name}: texto fixo {text!r}")
+
+
 if __name__ == "__main__":
     unittest.main()

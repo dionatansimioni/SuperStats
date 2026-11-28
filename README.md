@@ -9,7 +9,10 @@ Página para o Monitor do Sistema do KDE Plasma 6.
 - Rede por interface, com gráfico de download e upload
 - Armazenamento por volume, com ocupação, leitura e escrita
 
-Interface em português (locais `pt_*`) ou inglês. Segue o tema claro ou escuro.
+Interface em português, espanhol ou inglês, conforme o idioma do sistema. Segue o tema claro ou escuro.
+
+As traduções ficam em `package/contents/ui/lang/`, dentro do pacote: o KDE não
+carrega catálogos gettext de um estilo instalado pela loja.
 
 ![SuperStats (dados fictícios)](screenshots/demo-1600x1100.png)
 

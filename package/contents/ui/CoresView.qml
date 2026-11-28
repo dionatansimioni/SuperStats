@@ -20,8 +20,8 @@ ColumnLayout {
 
     Title {
         Layout.fillWidth: true
-        text: tr.s("Carga por núcleo", "Per-core load")
-        info: view.cores.length + tr.s(" threads  ·  carga ", " threads  ·  load ") + load.text
+        text: tr.s("Per-core load")
+        info: tr.s("%1 threads  ·  load %2", view.cores.length, load.text)
     }
 
     GridLayout {
