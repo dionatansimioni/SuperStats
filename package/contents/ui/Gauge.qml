@@ -99,7 +99,10 @@ Item {
     }
 
     Shape {
+        objectName: "needle"
         x: gauge.cx; y: gauge.cy
+        // A origem do desenho é o eixo; o padrão do Qt seria girar pelo meio do item.
+        transformOrigin: Item.TopLeft
         rotation: gauge.angle(gauge.shown)
         preferredRendererType: Shape.CurveRenderer
         ShapePath {
