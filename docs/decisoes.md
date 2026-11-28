@@ -15,8 +15,11 @@
 | Interfaces Docker/Podman | Não verificado em um desktop real |
 | Portas em escuta | Nenhum sensor encontrado |
 
-Caminhos para os itens sem dado: contribuir os sensores ao `ksystemstats` (KDE),
-ou rever esta decisão. Se as portas forem implementadas, a coleta será sem root.
+**Encerramento (2026-11-28):** o escopo atual foi aprovado como está, para não
+exigir instalação nem execução de código extra. As issues #4 a #8 foram fechadas
+como não planejadas. Podem ser reabertas se o `ksystemstats` passar a fornecer
+os dados. A exibição de interfaces Docker/Podman não chegou a ser verificada em
+um desktop real.
 
 ## Tradução (issue #9, 2026-11-28)
 
