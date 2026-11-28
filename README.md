@@ -66,6 +66,7 @@ interfaces). A do tema claro usa os sensores reais e fica em
 |---|---|
 | `package/` | estilo de sensor (QML); traduções em `contents/ui/lang/` |
 | `page/` | a página do Monitor do Sistema |
+| `branding/` | logo (SVG e PNG), gerado por `gerar-logo.py` |
 | `dev/` | ambiente de desenvolvimento e simulador de sensores |
 | `tests/` | testes automatizados |
 | `docs/` | [decisões técnicas](docs/decisoes.md) |
