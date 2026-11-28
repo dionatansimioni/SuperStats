@@ -12,7 +12,7 @@
         "Id": "io.github.diolinux.superstats",
         "License": "GPL-3.0-or-later",
         "Name": "SuperStats",
-        "Version": "0.1.0",
+        "Version": "0.2.0",
         "Description[es]": "Indicadores analógicos y vistas detalladas de CPU, memoria, GPU, red y almacenamiento"
     }
 }

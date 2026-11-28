@@ -13,4 +13,7 @@ echo "# alterada" >> $page; ./install.sh; grep -q alterada $page.bak
 ./build-store.sh
 kpackagetool6 --type KSysguard/SensorFace --install dist/superstats-face-*.tar.gz
 test -f $face/contents/ui/FullRepresentation.qml
+test -f $face/contents/ui/lang/es.js
+./uninstall.sh
+tar -xzf dist/superstats-teste.tar.gz -C /tmp/s; cd /tmp/s/SuperStats; ./install.sh; cmp page/SuperStats.page $page
 '
