@@ -16,6 +16,5 @@ Rectangle {
         width: bar.fraction > 0 ? Math.max(height, parent.width * Math.min(1, bar.fraction)) : 0
         radius: height / 2
         color: bar.fill
-        Behavior on width { NumberAnimation { duration: Kirigami.Units.longDuration * 2; easing.type: Easing.OutCubic } }
     }
 }

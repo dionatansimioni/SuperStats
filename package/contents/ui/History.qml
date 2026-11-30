@@ -25,7 +25,11 @@ Item {
         interval: 1000
         running: true
         repeat: true
-        onTriggered: graph.values = graph.values.slice(1).concat(graph.sample)
+        onTriggered: {
+            const next = graph.values.slice(1).concat(graph.sample)
+            if (next.some((value, index) => value !== graph.values[index]))
+                graph.values = next
+        }
     }
 
     Shape {
