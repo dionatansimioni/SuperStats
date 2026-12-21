@@ -65,7 +65,6 @@ ColumnLayout {
                     height: parent.height * Math.min(1, Math.round(usage.num) / 100)
                     radius: parent.radius
                     color: Qt.alpha(colors.load(usage.num, colors.blue), 0.38)
-                    Behavior on height { NumberAnimation { duration: Kirigami.Units.shortDuration; easing.type: Easing.OutCubic } }
                 }
                 Column {
                     anchors.centerIn: parent

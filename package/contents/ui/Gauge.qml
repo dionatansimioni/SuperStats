@@ -25,11 +25,8 @@ Item {
     function px(v, radius) { return cx + radius * Math.sin(angle(v) * Math.PI / 180) }
     function py(v, radius) { return cy - radius * Math.cos(angle(v) * Math.PI / 180) }
 
-    // Valor inteiro e animação curta: o ponteiro descansa entre leituras e poupa CPU.
+    // O valor inteiro evita redesenhos por variações menores que 1%.
     property real shown: ok ? Math.round(Math.max(0, Math.min(100, value))) : 0
-    Behavior on shown {
-        NumberAnimation { duration: Kirigami.Units.longDuration * 1.5; easing.type: Easing.OutBack }
-    }
 
     component Arc: ShapePath {
         id: arc
