@@ -26,3 +26,16 @@ um desktop real.
 **Decisão:** catálogos dentro do pacote (`contents/ui/lang/`), com inglês como
 origem. Em teste no contêiner, o gettext do KDE encontrou o catálogo em
 `~/.local/share/locale`, mas não dentro do pacote do estilo.
+
+## Animações (PR #13, 2026-12-21)
+
+**Decisão:** ponteiros, barras e núcleos passam direto para o novo valor, sem
+animação.
+
+Em contêiner com renderização por software e sensores reais, a CPU caiu de
+194–197 % para 23–26 % de um núcleo. Quem enviou o PR mediu, com GPU Intel,
+4,2 % antes e 2,4 % depois (não reproduzido aqui).
+
+Manter só o ponteiro animado foi testado: animar apenas mudanças de 4 pontos ou
+mais, desenhar em 6 passos (sozinhos ou juntos) e guardar o fundo do mostrador
+como imagem. Nenhuma opção chegou perto do custo sem animação.
